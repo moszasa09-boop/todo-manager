@@ -4,6 +4,7 @@ A simple CLI application to manage tasks with due dates and completion status.
 """
 import json
 import os
+from datetime import datetime
 from task import Task
 
 DATA_FILE = "tasks.json"
@@ -30,8 +31,10 @@ def add_task():
         print("Description cannot be empty.")
         return
     due_date = input("Due date (YYYY-MM-DD): ").strip()
-    if not due_date:
-        print("Due date cannot be empty.")
+    try:
+        datetime.strptime(due_date, "%Y-%m-%d")
+    except ValueError:
+        print("Invalid date format. Use YYYY-MM-DD.")
         return
     tasks.append(Task(description, due_date))
     print(f"Task '{description}' added.")
