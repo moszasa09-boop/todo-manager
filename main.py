@@ -21,6 +21,18 @@ def add_task():
     print(f"Task '{description}' added.")
 
 
+def view_tasks(filter_status=None):
+    if not tasks:
+        print("No tasks found.")
+        return
+    for i, task in enumerate(tasks, 1):
+        if filter_status == "pending" and task.is_completed():
+            continue
+        if filter_status == "done" and not task.is_completed():
+            continue
+        print(f"{i}. {task}")
+
+
 def main():
     print("To-Do List Manager")
     print("==================")
