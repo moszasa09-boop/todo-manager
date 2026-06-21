@@ -2,10 +2,26 @@
 To-Do List Manager
 A simple CLI application to manage tasks with due dates and completion status.
 """
+import json
+import os
 from task import Task
 
-
+DATA_FILE = "tasks.json"
 tasks = []
+
+
+def save_tasks():
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump([t.to_dict() for t in tasks], f, ensure_ascii=False, indent=2)
+
+
+def load_tasks():
+    global tasks
+    if not os.path.exists(DATA_FILE):
+        return
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    tasks = [Task.from_dict(d) for d in data]
 
 
 def add_task():
