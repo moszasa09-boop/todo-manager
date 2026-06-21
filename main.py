@@ -21,6 +21,36 @@ def add_task():
     print(f"Task '{description}' added.")
 
 
+def mark_task_complete():
+    view_tasks()
+    if not tasks:
+        return
+    try:
+        idx = int(input("Enter task number to mark complete: ")) - 1
+        if 0 <= idx < len(tasks):
+            tasks[idx].mark_complete()
+            print(f"Task '{tasks[idx].get_description()}' marked as complete.")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Please enter a valid number.")
+
+
+def delete_task():
+    view_tasks()
+    if not tasks:
+        return
+    try:
+        idx = int(input("Enter task number to delete: ")) - 1
+        if 0 <= idx < len(tasks):
+            removed = tasks.pop(idx)
+            print(f"Task '{removed.get_description()}' deleted.")
+        else:
+            print("Invalid task number.")
+    except ValueError:
+        print("Please enter a valid number.")
+
+
 def view_tasks(filter_status=None):
     if not tasks:
         print("No tasks found.")
