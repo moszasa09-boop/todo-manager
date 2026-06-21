@@ -79,9 +79,44 @@ def view_tasks(filter_status=None):
         print(f"{i}. {task}")
 
 
+def show_menu():
+    print("\n========= To-Do List Manager =========")
+    print("1. Add task")
+    print("2. View all tasks")
+    print("3. View pending tasks")
+    print("4. View completed tasks")
+    print("5. Mark task as complete")
+    print("6. Delete task")
+    print("7. Exit")
+    print("======================================")
+
+
 def main():
-    print("To-Do List Manager")
-    print("==================")
+    load_tasks()
+    while True:
+        show_menu()
+        choice = input("Choose an option (1-7): ").strip()
+        if choice == "1":
+            add_task()
+            save_tasks()
+        elif choice == "2":
+            view_tasks()
+        elif choice == "3":
+            view_tasks(filter_status="pending")
+        elif choice == "4":
+            view_tasks(filter_status="done")
+        elif choice == "5":
+            mark_task_complete()
+            save_tasks()
+        elif choice == "6":
+            delete_task()
+            save_tasks()
+        elif choice == "7":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid option. Please choose 1-7.")
+
 
 if __name__ == "__main__":
     main()
